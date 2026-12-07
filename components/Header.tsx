@@ -5,18 +5,13 @@ import { personalInfo, navigations } from '@/data/website.config';
 import {
   RiMenuLine,
   RiCloseLine,
-  RiSunLine,
-  RiMoonLine,
 } from '@remixicon/react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { useTheme } from 'next-themes';
 
 export default function Header() {
   const [menuIsOpen, setMenuIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-
-  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
@@ -61,20 +56,6 @@ export default function Header() {
               <RiCloseLine className='w-5 h-5' />
             ) : (
               <RiMenuLine className='w-5 h-5' />
-            )}
-          </Button>
-
-          <Button
-            variant='ghost'
-            size='icon'
-            onClick={() =>
-              theme === 'light' ? setTheme('dark') : setTheme('light')
-            }
-          >
-            {theme === 'light' ? (
-              <RiSunLine className='w-5 h-5' />
-            ) : (
-              <RiMoonLine className='w-5 h-5' />
             )}
           </Button>
         </div>

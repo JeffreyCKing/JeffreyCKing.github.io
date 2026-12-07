@@ -25,7 +25,7 @@ export default function RootLayout({
       <body className={`${fontClasses} bg-neutral-50 dark:bg-neutral-800`}>
         <ThemeProvider
           attribute='class'
-          defaultTheme='light'
+          forcedTheme='light'
           disableTransitionOnChange
         >
           <Header />

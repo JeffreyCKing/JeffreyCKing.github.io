@@ -12,6 +12,19 @@ export default function Page() {
       {homepageSection.SelectedPublicationsSection && (
         <SelectedPublicationsSection bibtex={bibtex} />
       )}
+      <address className='not-italic text-sm text-neutral-600 border-t border-neutral-200 pt-6'>
+        Department of Philosophy
+        <br />
+        106 Somerset St.
+        <br />
+        5th Floor
+        <br />
+        New Brunswick, NJ 08901
+        <br />
+        Room 515
+        <br />
+        P: <a href='tel:+18489327903' className='hover:underline'>(848) 932-7903</a>
+      </address>
     </main>
   );
 }
