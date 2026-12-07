@@ -31,7 +31,7 @@ export default function Header() {
 
   return (
     <div
-      className={`flex flex-col fixed top-0 w-full bg-neutral-50/80 dark:bg-neutral-800/30 backdrop-blur-lg content-start `}
+      className={`flex flex-col fixed top-0 z-50 w-full bg-neutral-50/80 dark:bg-neutral-800/30 backdrop-blur-lg content-start `}
     >
       <nav className='flex justify-between m-auto md:w-[40rem] w-full py-4 text-lg px-4 h-auto'>
         <Button asChild variant='ghost'>
