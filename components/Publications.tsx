@@ -27,8 +27,10 @@ interface BibtexEntry {
     url?: string;
     journal?: string;
     booktitle?: string;
+    publisher?: string;
     year?: string;
     award?: string;
+    keywords?: string;
   };
 }
 
@@ -41,20 +43,29 @@ interface ParsedBibtex {
 
 interface PublicationsProps {
   bibtex: string;
+  limit?: number;
+  grouped?: boolean;
 }
 
-export default function Publications({ bibtex }: PublicationsProps) {
-  const parsed = bibtexParse.toJSON(bibtex) as ParsedBibtex[];
+const groups = ['Books', 'Articles', 'Chapters', 'Reference entries'];
 
+function groupOf(item: ParsedBibtex): string {
+  if (item.entryTags.keywords?.includes('reference')) return 'Reference entries';
+  const type = item.entryType.toLowerCase();
+  if (type === 'book') return 'Books';
+  return type === 'article' ? 'Articles' : 'Chapters';
+}
+
+function PublicationList({ items }: { items: ParsedBibtex[] }) {
   return (
     <ol className='flex flex-col gap-4'>
-      {parsed.map((item) => {
+      {items.map((item) => {
         const processedAuthors = authorProcess(
           item.entryTags.author || '',
           personalInfo.name
         );
         return (
-          <li key={item.entryTags.title} className=' list-decimal'>
+          <li key={item.citationKey} className=' list-decimal'>
             <h2 className='text-base font-medium dark:text-neutral-50'>
               {item.entryTags.url ? (
                 <a href={item.entryTags.url} className='underline'>
@@ -70,7 +81,8 @@ export default function Publications({ bibtex }: PublicationsProps) {
 
               <span className=' mr-2 italic font-normal'>
                 {item.entryTags.journal?.replace(/{|}/g, '') ||
-                  item.entryTags.booktitle?.replace(/{|}/g, '')}
+                  item.entryTags.booktitle?.replace(/{|}/g, '') ||
+                  (groupOf(item) === 'Books' && item.entryTags.publisher)}
               </span>
               <span className='mr-2'>{item.entryTags.year}</span>
               {item.entryTags.award &&
@@ -97,5 +109,28 @@ export default function Publications({ bibtex }: PublicationsProps) {
         );
       })}
     </ol>
+  );
+}
+
+export default function Publications({ bibtex, limit, grouped }: PublicationsProps) {
+  // Newest first; entries without a year go last
+  const sorted = (bibtex ? (bibtexParse.toJSON(bibtex) as ParsedBibtex[]) : [])
+    .sort((a, b) => Number(b.entryTags.year || 0) - Number(a.entryTags.year || 0))
+    .slice(0, limit);
+
+  if (!grouped) return <PublicationList items={sorted} />;
+
+  return (
+    <div className='flex flex-col gap-10'>
+      {groups.map((group) => {
+        const items = sorted.filter((item) => groupOf(item) === group);
+        return items.length ? (
+          <section key={group} className='flex flex-col gap-4'>
+            <h2 className='text-2xl font-semibold'>{group}</h2>
+            <PublicationList items={items} />
+          </section>
+        ) : null;
+      })}
+    </div>
   );
 }
