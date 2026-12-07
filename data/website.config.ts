@@ -10,7 +10,7 @@ export interface PersonalInfo {
   role: string;
   university: string;
   universityWebsite: string;
-  email?: string;
+  email?: { user: string; domain: string };
   socialMedia: SocialMediaLink[];
 }
 
@@ -39,7 +39,7 @@ export const personalInfo: PersonalInfo = {
   role: "Distinguished Professor of Philosophy",
   university: "Rutgers University - New Brunswick",
   universityWebsite: "https://philosophy.rutgers.edu/",
-  email: "jcking310 [at] gmail [dot] com",
+  email: { user: "jcking310", domain: "gmail.com" },
   // For a custom icon, put an SVG in public/icons/ and add: icon: "/icons/name.svg"
   socialMedia: [
     { name: "PhilPeople", icon: "/icons/philpapers.svg", url: "https://philpeople.org/profiles/jeffrey-c-king" },

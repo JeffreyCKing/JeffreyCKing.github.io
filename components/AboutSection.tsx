@@ -3,6 +3,7 @@ import Image from 'next/image';
 import AboutMd from '@/data/home/About.mdx';
 import { personalInfo } from '@/data/website.config';
 import { Button } from './ui/button';
+import EmailButton from './EmailButton';
 
 export default function AboutSection() {
   return (
@@ -29,6 +30,7 @@ export default function AboutSection() {
             </a>
           </h2>
           <div className='flex flex-wrap gap-3'>
+            {personalInfo.email && <EmailButton {...personalInfo.email} />}
             {personalInfo.socialMedia.map((social) => (
               <Button asChild variant='outline' key={social.name} size={'sm'}>
                 <Link href={social.url} target='_blank' className='gap-2'>
@@ -45,7 +47,6 @@ export default function AboutSection() {
               </Button>
             ))}
           </div>
-          {personalInfo.email && <p>{personalInfo.email}</p>}
         </div>
         {personalInfo.profilePicture && (
           <Image
