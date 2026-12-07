@@ -12,7 +12,7 @@ export default function Page() {
       {homepageSection.SelectedPublicationsSection && (
         <SelectedPublicationsSection bibtex={bibtex} />
       )}
-      <address className='not-italic text-sm text-neutral-600 border-t border-neutral-200 pt-6'>
+      <address className='not-italic text-center text-sm text-neutral-600 border-t border-neutral-200 pt-6'>
         Department of Philosophy
         <br />
         106 Somerset St.
