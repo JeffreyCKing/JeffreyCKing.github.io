@@ -15,13 +15,9 @@ export default function Page() {
       <address className='not-italic text-center text-sm text-neutral-600 border-t border-neutral-200 pt-6'>
         Department of Philosophy
         <br />
-        106 Somerset St.
-        <br />
-        5th Floor
+        106 Somerset St., 5th Floor, Room 515
         <br />
         New Brunswick, NJ 08901
-        <br />
-        Room 515
         <br />
         P: <a href='tel:+18489329861' className='hover:underline'>(848) 932-9861</a>
       </address>
