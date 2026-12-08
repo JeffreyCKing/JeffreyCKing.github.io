@@ -30,7 +30,7 @@ export default function AboutSection() {
             </a>
           </h2>
           <div className='flex flex-wrap gap-3'>
-            {personalInfo.email && <EmailButton {...personalInfo.email} />}
+            {personalInfo.emails && <EmailButton emails={personalInfo.emails} />}
             {personalInfo.socialMedia.map((social) => (
               <Button asChild variant='outline' key={social.name} size={'sm'}>
                 <Link href={social.url} target='_blank' className='gap-2'>

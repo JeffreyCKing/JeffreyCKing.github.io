@@ -23,7 +23,7 @@ export default function Page() {
         <br />
         Room 515
         <br />
-        P: <a href='tel:+18489327903' className='hover:underline'>(848) 932-7903</a>
+        P: <a href='tel:+18489329861' className='hover:underline'>(848) 932-9861</a>
       </address>
     </main>
   );
